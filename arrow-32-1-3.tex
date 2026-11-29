@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\hp}{\widehat{\pi}}
+
+\title[The arrow pattern $(32;1\to3)$]{Enumeration of permutations avoiding the arrow pattern $(32;1\to3)$}
+\author{Jamar Johnson}
+\address{Independent researcher}
+\date{November 29, 2026}
+
+\begin{document}
+\begin{abstract}
+Zhou and Yu enumerated the permutations avoiding every arrow pattern $(\nu;b\to c)$ with $|\nu|\le 2$ on three letters except one, $(32;1\to3)$, which they posed as an open problem. We solve it: if $a_n$ is the number of permutations of $[n]$ avoiding $(32;1\to3)$ and $A(z)=\sum_{n\ge0}a_nz^n$, then $A(z)=H(zA(z))$ with $H(x)=1+x+x^2C(x)$, where $C$ is the Catalan generating function. Equivalently $a_n=\frac1{n+1}[x^n]H(x)^{n+1}$, and $A$ is algebraic of degree $3$. The sequence begins $1,2,5,15,51,190,757,3171,13798,61833$.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Write a permutation $\pi$ of $[n]$ in one-line notation and cut it before each of its left-to-right maxima. The resulting \emph{blocks} are the cycles of the permutation $\hp=\theta^{-1}(\pi)$, where $\theta$ is Foata's fundamental transformation: each block is a cycle written with its largest element first. Following Archer and Laudone~\cite{AL} and Zhou and Yu~\cite{ZY}, $\pi$ \emph{contains} the arrow pattern $(32;1\to3)$ if there are values $x_1<x_2<x_3$ such that $x_3$ occurs before $x_2$ in $\pi$ and $\hp(x_1)=x_3$; otherwise $\pi$ \emph{avoids} it. Let $a_n=|S_n(32;1\to3)|$ be the number of avoiders, with $a_0=1$.
+
+Zhou and Yu~\cite{ZY} enumerate $S_n(\nu;b\to c)$ for all the patterns with $\nu\in\{31,23,32\}$ and $b,c\in[3]$ except $(32;1\to3)$; together with~\cite{AL} this leaves $(32;1\to3)$ as the only unresolved case with $|\nu|\le2$, which they pose as an open problem.
+
+Let $C(x)=\sum_{m\ge0}C_mx^m=(1-\sqrt{1-4x})/(2x)$ be the generating function of the Catalan numbers and
+\[
+H(x)=1+x+x^2C(x)=1+x+x^2+x^3+2x^4+5x^5+14x^6+\cdots .
+\]
+
+\begin{theorem}\label{thm}
+The generating function $A(z)=\sum_{n\ge0}a_nz^n$ is the unique power series with
+\[
+A(z)=H\bigl(zA(z)\bigr)=1+zA(z)+\bigl(zA(z)\bigr)^2\,C\bigl(zA(z)\bigr).
+\]
+Consequently
+\[
+a_n=\frac{1}{n+1}\,[x^n]\,H(x)^{n+1}\qquad(n\ge0),
+\]
+and $A$ satisfies the cubic equation $\bigl(2A-2-3zA\bigr)^2=z^2A^2\,(1-4zA)$.
+\end{theorem}
+The values for $n=1,\dots,19$ are
+$1$, $2$, $5$, $15$, $51$, $190$, $757$, $3171$, $13798$, $61833$, $283603$, $1325280$, $6288283$, $30217603$, $146764840$, $719340735$, $3553468198$, $17673963861$, $88433643511$.
+The sequence was not in the OEIS when this note was written.
+
+\section{Proof}
+Call a pair $a<c$ with $\hp(a)=c$ an \emph{arrow}. Inside a block $(m,v_1,\dots,v_t)$ the arrows are the \emph{internal ascents} $v_i<v_{i+1}$ and, if $t\ge1$, the \emph{wrap-around} arrow from the last entry $v_t$ to $m$. Directly from the definition:
+
+\begin{lemma}\label{lem:1}
+$\pi$ avoids $(32;1\to3)$ if and only if, for every arrow $a<c$, every value $b$ with $a<b<c$ occurs before $c$ in $\pi$.
+\end{lemma}
+
+\begin{lemma}\label{lem:2}
+Let $\pi$ be an avoider whose first block $B$ has size $s$, and let $M=\pi_1$. Then the set of entries of $B$ is the interval $\{M-s+1,\dots,M\}$, and if $s\ge2$ the last entry of $B$ is $M-1$.
+\end{lemma}
+\begin{proof}
+Let $s\ge2$ and let $\ell$ be the last entry of $B$. The wrap-around arrow is $\ell\to M$, and nothing occurs before $M=\pi_1$, so by Lemma~\ref{lem:1} there is no value strictly between $\ell$ and $M$: $\ell=M-1$. Suppose the entries of $B$ do not form an interval. Then there is a value $d\notin B$ and entries of $B$ both below and above $d$; note $d<M-1$. Read $B$ after its first entry: the last entry smaller than $d$ is not the final entry $M-1$, and the entry following it is larger than $d$. This is an internal ascent $a<d<c$, while $d$, not being in $B$, occurs after $c$, contradicting Lemma~\ref{lem:1}.
+\end{proof}
+
+\begin{lemma}\label{lem:3}
+Let $d_s$ be the number of words on $\{1,\dots,s\}$ of the form $(s,w_1,\dots,w_{s-2},s-1)$ (for $s=1$: the word $(1)$) in which no internal ascent $a<c$ is followed, later in the word, by a value strictly between $a$ and $c$. Then $d_1=1$ and $d_s=C_{s-2}$ for $s\ge2$, so that $\sum_{s\ge1}d_sx^s=H(x)-1$.
+\end{lemma}
+\begin{proof}
+The ascent into the final entry $s-1$, if there is one, has nothing after it; and for an ascent $a<c$ inside $w$, the final entry $s-1$ exceeds $c$, so it is not strictly between $a$ and $c$. So the condition says that $w=w_1\cdots w_{s-2}$ contains no adjacent ascent $w_i<w_{i+1}$ with a later entry strictly between: $w$ avoids the vincular pattern $\underline{13}2$. A permutation avoids $\underline{13}2$ if and only if it avoids the classical pattern $132$: if $w_i<w_k<w_j$ with $i<j<k$, then walking from position $i$ to position $j$ some adjacent step goes from below $w_k$ to above $w_k$. Hence the number of such $w$ is the Catalan number $C_{s-2}$ (see also Claesson~\cite{Cl}).
+\end{proof}
+
+\begin{lemma}\label{lem:4}
+Let $A_{n,M}$ be the number of avoiders in $S_n$ with $\pi_1=M$, and let $F_N(q)$ be the number of avoiders $\tau\in S_N$ with $\tau_1>q$ (with $F_0(0)=1$ and $F_0(q)=0$ for $q>0$). Then
+\[
+A_{n,M}=\sum_{s=1}^{M}d_s\,F_{n-s}(M-s),\qquad F_n(q)=\sum_{M=q+1}^{n}A_{n,M}\quad(n\ge1).
+\]
+\end{lemma}
+\begin{proof}
+The second identity is the definition of $F_n(q)$. For the first, write $\pi=BD$ with $B$ the first block, of size $s$. By Lemma~\ref{lem:2} the entries of $B$ are $M-s+1,\dots,M$, so $1\le s\le M$, and by Lemma~\ref{lem:1} applied to the arrows of $B$ (all intermediate values lie in $B$) the order of $B$ is one of the $d_s$ words of Lemma~\ref{lem:3}. If $D$ is nonempty, its first entry is the next left-to-right maximum of $\pi$, so it exceeds $M$, and then the blocks of $\pi$ contained in $D$ are exactly the blocks of $D$ regarded as a permutation of its own entries. For an arrow $a<c$ of $D$, an intermediate value lying in $B$ occurs before $c$, so Lemma~\ref{lem:1} for $\pi$ reduces to Lemma~\ref{lem:1} for the standardization of $D$. Conversely any choice of an admissible order of $B$ and of a standardized avoider $\tau\in S_{n-s}$ whose first entry exceeds the number $q=M-s$ of values below the interval gives an avoider with $\pi_1=M$ and first block $B$. This gives $d_s\,F_{n-s}(M-s)$ avoiders for each $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Let $F(z,u)=\sum_{n,q\ge0}F_n(q)z^nu^q$ and $B(z,u)=\sum_{n\ge1}\sum_{M=1}^{n}A_{n,M}z^nu^M$; for each $n$ these are polynomials in $u$. The first identity of Lemma~\ref{lem:4} and Lemma~\ref{lem:3} give $B(z,u)=(H(zu)-1)F(z,u)$. The second gives
+$F(z,u)=1+\sum_{n,M}A_{n,M}z^n(1+u+\dots+u^{M-1})=1+\dfrac{B(z,1)-B(z,u)}{1-u}$, and $B(z,1)=A(z)-1$. Eliminating $B$,
+\[
+\bigl(H(zu)-u\bigr)\,F(z,u)=A(z)-u .
+\]
+Substitute $u=H(t)$ and $z=t/H(t)$, which is legitimate because $t/H(t)=t+O(t^2)$ and $F$ is a power series in $z$ with polynomial coefficients in $u$. Then $zu=t$, the left-hand side vanishes, and $A(t/H(t))=H(t)$. If $t(z)$ is the compositional inverse of $t/H(t)$, then $A(z)=H(t(z))$ and $t(z)=zH(t(z))=zA(z)$, so $A(z)=H(zA(z))$. Lagrange inversion for $t=zH(t)$ gives $[z^n]H(t(z))=\frac1n[t^{n-1}]H'(t)H(t)^n=\frac{1}{n+1}[t^n]H(t)^{n+1}$. Finally, with $y=zA$ we have $A=1+y+\frac{y}{2}\bigl(1-\sqrt{1-4y}\bigr)$, that is, $2A-2-3y=-y\sqrt{1-4y}$; squaring gives the cubic.
+\end{proof}
+
+\section{Verification}
+The formula was checked against an exhaustive enumeration of all permutations of $[n]$ for $n\le13$ (about $6.2\cdot10^{9}$ permutations at $n=13$), and Lemmas~\ref{lem:2}--\ref{lem:4} and the cubic equation were checked numerically; programs are at \url{https://github.com/alchemist2014/arrow-pattern-32-1-3}. The proof has not been formalized in a proof assistant; a Lean formalization is planned as a later version of this note. A companion note~\cite{J} proves, with a Lean formalization, that the patterns $(12;3\to3)$ and $(23;1\to1)$ are arrow-Wilf-equivalent, the other problem left open in~\cite{ZY}.
+
+\section*{Use of AI tools}
+The author selected the problem and directed the project. The proof was produced by the AI model Kimi K3.1 Pro (Moonshot AI) from the text of~\cite{ZY}, without access to any computed values beyond those it derived; it was then checked step by step, compared with independently computed exhaustive counts, and written up by the AI system Claude Mythos~5.2 (Anthropic), running in Claude Code. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{AL} K. Archer and R. P. Laudone, Arrow pattern avoidance in permutations: structure and enumeration, arXiv:2603.04218.
+\bibitem{Cl} A. Claesson, Generalized pattern avoidance, \emph{European J. Combin.} \textbf{22} (2001), 961--971.
+\bibitem{J} J. Johnson, The arrow patterns $(12;3\to3)$ and $(23;1\to1)$ are arrow-Wilf-equivalent, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24651811}.
+\bibitem{ZY} R. D. P. Zhou and X. Yu, Arrow-Wilf equivalences and enumerative results for short arrow patterns, arXiv:2609.29392.
+\end{thebibliography}
+\end{document}
