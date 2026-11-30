@@ -1,5 +1,7 @@
 # Enumeration of permutations avoiding the arrow pattern (32;1→3)
 
+> **Prior work (added Nov 30, 2026).** The enumeration is not new. The Omega Institute's trureturing project established the same cubic for the generating function earlier ([problem page](https://the-omega-institute.github.io/trureturing-mdbook/Problems/zhou-yu-arrow-32-13-enumeration.html), last changed Sep 29, 2026). This repository is an independent derivation by a different decomposition.
+
 R. D. P. Zhou and X. Yu, *Arrow-Wilf equivalences and enumerative results for short arrow patterns*,
 [arXiv:2609.29392](https://arxiv.org/abs/2609.29392), enumerate every arrow pattern (ν; b→c) with |ν| ≤ 2
 on three letters except one: "this leaves only (32;1→3) unresolved ... which we pose as an open problem".

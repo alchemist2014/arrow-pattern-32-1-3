@@ -22,6 +22,10 @@ Zhou and Yu enumerated the permutations avoiding every arrow pattern $(\nu;b\to 
 \end{abstract}
 \maketitle
 
+\medskip\noindent\textbf{Note on earlier work (added November 30, 2026).} After this note was first posted, the author learned that the Omega Institute's \texttt{trureturing} project had already enumerated this class (problem page \emph{Enumeration of the Arrow Pattern $(32;1\to3)$}, last changed September 29, 2026, \url{https://the-omega-institute.github.io/trureturing-mdbook/Problems/zhou-yu-arrow-32-13-enumeration.html}): it establishes the cubic $1+(3x-2)F+(1-x)(1-2x)F^2+x^3F^3=0$ for the generating function, which is the cubic obtained here. The enumeration in this note is therefore not new; it is an independent derivation by a different decomposition.
+\medskip
+
+
 \section{Statement}
 Write a permutation $\pi$ of $[n]$ in one-line notation and cut it before each of its left-to-right maxima. The resulting \emph{blocks} are the cycles of the permutation $\hp=\theta^{-1}(\pi)$, where $\theta$ is Foata's fundamental transformation: each block is a cycle written with its largest element first. Following Archer and Laudone~\cite{AL} and Zhou and Yu~\cite{ZY}, $\pi$ \emph{contains} the arrow pattern $(32;1\to3)$ if there are values $x_1<x_2<x_3$ such that $x_3$ occurs before $x_2$ in $\pi$ and $\hp(x_1)=x_3$; otherwise $\pi$ \emph{avoids} it. Let $a_n=|S_n(32;1\to3)|$ be the number of avoiders, with $a_0=1$.
 
