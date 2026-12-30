@@ -1,5 +1,7 @@
 # Enumeration of permutations avoiding the arrow pattern (32;1→3)
 
+Paper: https://alchemist2014.github.io/papers/enumeration-of-permutations-avoiding-the-arrow-pattern-32-13/ (DOI: https://doi.org/10.5281/zenodo.24652082)
+
 > **Prior work (added Nov 30, 2026).** The enumeration is not new. The Omega Institute's trureturing project established the same cubic for the generating function earlier ([problem page](https://the-omega-institute.github.io/trureturing-mdbook/Problems/zhou-yu-arrow-32-13-enumeration.html), last changed Sep 29, 2026). This repository is an independent derivation by a different decomposition.
 
 R. D. P. Zhou and X. Yu, *Arrow-Wilf equivalences and enumerative results for short arrow patterns*,
